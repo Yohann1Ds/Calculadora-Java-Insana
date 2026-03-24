@@ -7,6 +7,8 @@ public class Calculadora {
   private JTextField visorEquacao;
   private JTextField visorAtual;
 
+  private double resultado = 0;
+
   public Calculadora() {
     janela = new JFrame();
 
@@ -40,7 +42,7 @@ public class Calculadora {
 
     for (String texto : textos) {
       JButton btn = new JButton(texto);
-      btn.addActionListener(null);
+      btn.addActionListener(e -> tratarClique(texto));
       painelBotoes.add(btn);
     }
 
@@ -48,4 +50,33 @@ public class Calculadora {
 
     janela.setVisible(true);
   }
-}
+
+  private void tratarClique(String comando){
+    calcular(Double.parseDouble(visorAtual.getText()), comando);
+
+
+    if("0123456789".contains(comando)) {
+      visorAtual.setText(comando);
+    } else if ("+-*/=".contains(comando)){
+      if(comando.equals("=")){
+        visorEquacao.setText(visorEquacao.getText() + visorAtual.getText() + " =");
+        visorAtual.setText(String.valueOf(resultado));
+      } else {
+      visorEquacao.setText(visorEquacao.getText() + visorAtual.getText() + "" + comando + "");
+      } 
+    }
+  }
+
+  private void calcular(double valor, String operador){
+    if (operador.equals("+")){
+      resultado += valor;
+    } else if (operador.equals("-")){
+      resultado -= valor;
+    } else if (operador.equals("*")){
+      resultado *= valor;
+    } else if (operador.equals("/")){
+      resultado /= valor;
+    } 
+
+    }
+  }
